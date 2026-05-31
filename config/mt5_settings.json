@@ -1,0 +1,11 @@
+{
+    "symbol": "XAUUSD",
+
+    "terminal_path": null,
+
+    "login": null,
+    "password": null,
+    "server": null,
+
+    "allow_live_trading": true
+}
