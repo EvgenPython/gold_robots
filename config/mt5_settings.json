@@ -7,5 +7,6 @@
     "password": null,
     "server": null,
 
-    "allow_live_trading": true
+    "allow_live_trading": true,
+    "risk_percent": 0.5
 }

@@ -151,7 +151,11 @@ def generate_signal(
     min_score = scoring["min_score"]
 
     if buy_score >= min_score and buy_score > sell_score:
-        entry = float(m15["close"].iloc[-1])
+        entry = round(
+            float(m15["close"].iloc[-1]),
+            2
+        )
+
         swing_low = get_last_swing_low(h1)
 
         if swing_low is None:
@@ -160,6 +164,11 @@ def generate_signal(
                 score=buy_score,
                 reasons=["No swing low"],
             )
+
+        swing_low = round(
+            swing_low,
+            2
+        )
 
         tp1 = calculate_tp(
             direction="BUY",
@@ -194,7 +203,11 @@ def generate_signal(
         )
 
     if sell_score >= min_score and sell_score > buy_score:
-        entry = float(m15["close"].iloc[-1])
+        entry = round(
+            float(m15["close"].iloc[-1]),
+            2
+        )
+
         swing_high = get_last_swing_high(h1)
 
         if swing_high is None:
@@ -203,6 +216,11 @@ def generate_signal(
                 score=sell_score,
                 reasons=["No swing high"],
             )
+
+        swing_high = round(
+            swing_high,
+            2
+        )
 
         tp1 = calculate_tp(
             direction="SELL",

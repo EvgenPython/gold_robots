@@ -97,3 +97,76 @@ class Executor:
         )
 
         return result
+
+    def close_position(
+        self,
+        position,
+        enabled=False,
+        reason="EXIT_SIGNAL",
+    ):
+
+        if not enabled:
+
+            print(
+                "\nLIVE TRADING DISABLED → POSITION NOT CLOSED"
+            )
+
+            return None
+
+        tick = mt5.symbol_info_tick(
+            position.symbol
+        )
+
+        if tick is None:
+            raise Exception(
+                "Cannot get tick for closing position"
+            )
+
+        if position.type == mt5.POSITION_TYPE_BUY:
+
+            order_type = mt5.ORDER_TYPE_SELL
+            price = tick.bid
+
+        elif position.type == mt5.POSITION_TYPE_SELL:
+
+            order_type = mt5.ORDER_TYPE_BUY
+            price = tick.ask
+
+        else:
+            raise Exception(
+                f"Unknown position type: {position.type}"
+            )
+
+        request = {
+            "action": mt5.TRADE_ACTION_DEAL,
+
+            "position": position.ticket,
+
+            "symbol": position.symbol,
+
+            "volume": position.volume,
+
+            "type": order_type,
+
+            "price": price,
+
+            "deviation": 20,
+
+            "magic": 777001,
+
+            "comment": f"close_{reason}",
+
+            "type_time": mt5.ORDER_TIME_GTC,
+
+            "type_filling": mt5.ORDER_FILLING_IOC,
+        }
+
+        print(
+            f"\nCLOSING POSITION BY {reason}..."
+        )
+
+        result = mt5.order_send(
+            request
+        )
+
+        return result

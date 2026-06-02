@@ -1,3 +1,16 @@
 {
-    "last_m15_candle_time": "2026-06-01 01:00:00"
+    "last_m15_candle_time": "2026-06-02 16:00:00",
+    "active_trade": {
+        "symbol": "XAUUSD",
+        "action": "SELL",
+        "entry": 4514.45,
+        "stop_loss": 4541.46,
+        "tp1": 4487.44,
+        "tp2": 4460.43,
+        "tp3": 4433.42,
+        "volume": 0.04,
+        "tp1_reached": true,
+        "tp2_reached": false,
+        "tp3_reached": false
+    }
 }

@@ -18,6 +18,10 @@
     "min_score": 75
   },
 
+  "risk": {
+    "risk_percent": 0.5
+  },
+
   "filters": {
     "distance_from_ema_atr_multiplier": 1.2,
     "max_stop_atr_multiplier": 2.0

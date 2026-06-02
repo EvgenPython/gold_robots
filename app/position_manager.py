@@ -39,11 +39,16 @@ class PositionManager:
         new_sl: float,
     ):
 
+        new_sl = round(
+            new_sl,
+            2
+        )
+
         request = {
             "action": mt5.TRADE_ACTION_SLTP,
             "position": position.ticket,
             "symbol": position.symbol,
-            "sl": round(new_sl, 2),
+            "sl": new_sl,
             "tp": position.tp,
             "magic": 777001,
             "comment": "move_sl_python_bot",
@@ -77,16 +82,27 @@ class PositionManager:
 
         action = active_trade["action"]
 
-        current_price = (
-            tick.bid
-            if action == "BUY"
-            else tick.ask
+        current_price = tick.bid
+
+        entry = round(
+            active_trade["entry"],
+            2
         )
 
-        entry = active_trade["entry"]
-        tp1 = active_trade["tp1"]
-        tp2 = active_trade["tp2"]
-        tp3 = active_trade["tp3"]
+        tp1 = round(
+            active_trade["tp1"],
+            2
+        )
+
+        tp2 = round(
+            active_trade["tp2"],
+            2
+        )
+
+        tp3 = round(
+            active_trade["tp3"],
+            2
+        )
 
         if action == "BUY":
 
